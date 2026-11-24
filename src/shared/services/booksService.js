@@ -1,4 +1,4 @@
-const BASE_URL = 'https://openlibrary.org';
+const BASE_URL = '/ol';
 
 export async function searchBooks(query, limit = 8) {
   const params = new URLSearchParams({

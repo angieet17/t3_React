@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/ol/:path*", "destination": "https://openlibrary.org/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

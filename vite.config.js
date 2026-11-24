@@ -29,4 +29,13 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    proxy: {
+      '/ol': {
+        target: 'https://openlibrary.org',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/ol/, ''),
+      },
+    },
+  },
 })
