@@ -9,12 +9,15 @@ import { Link } from 'react-router-dom';
 import HeroBanner from '../../../shared/components/HeroBanner';
 import QuickAccessCard from '../../../shared/components/QuickAccessCard';
 import FeaturedBooks from '../../books/components/FeaturedBooks';
+import { getSession } from '../../../shared/services/session';
 
 const UserMain = () => {
+  const user = getSession();
+
   return (
     <>
       <HeroBanner
-        title="Bienvenido, usuario"
+        title={`Hola, ${user?.name_user ?? 'usuario'}`}
         subtitle="¿Qué quieres leer hoy? Explora el catálogo y encuentra tu próximo libro."
       >
         <Button

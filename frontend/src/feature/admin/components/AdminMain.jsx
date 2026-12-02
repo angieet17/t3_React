@@ -9,12 +9,15 @@ import BarChartIcon from '@mui/icons-material/BarChart';
 import { Link } from 'react-router-dom';
 import HeroBanner from '../../../shared/components/HeroBanner';
 import QuickAccessCard from '../../../shared/components/QuickAccessCard';
+import { getSession } from '../../../shared/services/session';
 
 const AdminMain = () => {
+  const user = getSession();
+
   return (
     <>
       <HeroBanner
-        title="Panel de administración"
+        title={`Panel de administración, ${user?.name_user ?? 'administrador'}`}
         subtitle="Gestiona los libros, los usuarios y los préstamos de la biblioteca."
       >
         <Button

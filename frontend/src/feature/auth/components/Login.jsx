@@ -1,19 +1,34 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Alert from '@mui/material/Alert';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { loginRequest } from '../../../shared/services/authService';
+import { saveSession } from '../../../shared/services/session';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const isAdmin = email.toLowerCase().includes('admin');
-    navigate(isAdmin ? '/admin' : '/user');
+    setError(null);
+    setLoading(true);
+
+    try {
+      const user = await loginRequest(email, password);
+      saveSession(user);
+      navigate(user.role === 'admin' ? '/admin' : '/user');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -37,9 +52,7 @@ const Login = () => {
         Iniciar Sesión
       </Typography>
 
-      <Typography variant="body2" color="text.secondary" align="center">
-        Usa un correo con "admin" para entrar como administrador.
-      </Typography>
+      {error && <Alert severity="error">{error}</Alert>}
 
       <TextField
         label="Correo"
@@ -59,8 +72,14 @@ const Login = () => {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <Button type="submit" variant="contained" fullWidth sx={{ padding: 1.5 }}>
-        Iniciar Sesión
+      <Button
+        type="submit"
+        variant="contained"
+        fullWidth
+        disabled={loading}
+        sx={{ padding: 1.5 }}
+      >
+        {loading ? 'Verificando...' : 'Iniciar Sesión'}
       </Button>
     </Box>
   );

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -14,17 +14,23 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import logo from '../../assets/logo.png';
+import { clearSession, getSession } from '../services/session';
 
 const pages = [
   { label: 'Catálogo', path: '/catalogo' },
   { label: 'Autores', path: '/autores' },
   { label: 'Contacto', path: '/contacto' },
 ];
-const settings = ['Perfil', 'Mis préstamos', 'Cerrar sesión'];
 
 function ResponsiveAppBar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const navigate = useNavigate();
+
+  // Llamar a useLocation hace que el Navbar se vuelva a dibujar en cada
+  // cambio de página, y así lee la sesión actualizada (login o logout).
+  useLocation();
+  const user = getSession();
 
   // Abrir menú de navegación
   const handleOpenNavMenu = (event) => {
@@ -44,6 +50,19 @@ function ResponsiveAppBar() {
   // Cerrar menú de usuario
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
+  };
+
+  // Ir al panel según el rol
+  const handleGoToPanel = () => {
+    handleCloseUserMenu();
+    navigate(user.role === 'admin' ? '/admin' : '/user');
+  };
+
+  // Cerrar sesión
+  const handleLogout = () => {
+    handleCloseUserMenu();
+    clearSession();
+    navigate('/');
   };
 
   return (
@@ -137,32 +156,45 @@ function ResponsiveAppBar() {
 
           {/* Menú de usuario */}
           <Box sx={{ flexGrow: 0 }}>
-            <Tooltip title="Abrir menú">
-              <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Usuario" />
-              </IconButton>
-            </Tooltip>
+            {user ? (
+              <>
+                <Tooltip title={user.name_user}>
+                  <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+                    <Avatar alt={user.name_user} sx={{ bgcolor: 'secondary.main' }}>
+                      {user.name_user[0]}
+                    </Avatar>
+                  </IconButton>
+                </Tooltip>
 
-            <Menu
-              sx={{ mt: '45px' }}
-              anchorEl={anchorElUser}
-              anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              open={Boolean(anchorElUser)}
-              onClose={handleCloseUserMenu}
-            >
-              {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography>{setting}</Typography>
-                </MenuItem>
-              ))}
-            </Menu>
+                <Menu
+                  sx={{ mt: '45px' }}
+                  anchorEl={anchorElUser}
+                  anchorOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right',
+                  }}
+                  open={Boolean(anchorElUser)}
+                  onClose={handleCloseUserMenu}
+                >
+                  <MenuItem onClick={handleGoToPanel}>
+                    <Typography>
+                      {user.role === 'admin' ? 'Panel de administración' : 'Mi panel'}
+                    </Typography>
+                  </MenuItem>
+                  <MenuItem onClick={handleLogout}>
+                    <Typography>Cerrar sesión</Typography>
+                  </MenuItem>
+                </Menu>
+              </>
+            ) : (
+              <Button color="inherit" component={Link} to="/login">
+                Iniciar sesión
+              </Button>
+            )}
           </Box>
 
         </Toolbar>
