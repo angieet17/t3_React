@@ -49,6 +49,7 @@ const AdminMain = () => {
               icon={<PeopleIcon />}
               title="Usuarios"
               description="Ver y administrar los usuarios"
+              to="/admin/usuarios"
             />
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>

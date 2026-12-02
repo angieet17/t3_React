@@ -16,3 +16,6 @@ export function getSession() {
 export function clearSession() {
   localStorage.removeItem(KEY);
 }
+export function getToken() {
+  return getSession()?.token ?? null;
+}
