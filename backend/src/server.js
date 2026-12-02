@@ -1,7 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import { pool } from './db.js';
+import { requireAuth, requireAdmin } from './middleware/auth.js';
+
+if (!process.env.JWT_SECRET) {
+  console.error('Falta la variable de entorno JWT_SECRET');
+  process.exit(1);
+}
 
 const app = express();
 
@@ -46,15 +53,42 @@ app.post('/api/login', async (req, res) => {
 
     const isAdmin = roles.some((r) => r.name_role === 'Admin');
 
+    const role = isAdmin ? 'admin' : 'user';
+
+    const token = jwt.sign(
+      { id_user: user.id_user, role },
+      process.env.JWT_SECRET,
+      { expiresIn: '8h' }
+    );
+
     res.json({
       id_user: user.id_user,
       name_user: user.name_user,
       email: user.email,
-      role: isAdmin ? 'admin' : 'user',
+      role,
+      token,
     });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Error en el servidor' });
+  }
+});
+
+app.get('/api/usuarios', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT u.id_user, u.name_user, u.email,
+              p.name_project, r.name_role, a.assigned_hours
+       FROM "user" u
+       LEFT JOIN assignment a ON a.id_user = u.id_user
+       LEFT JOIN project p ON p.id_project = a.id_project
+       LEFT JOIN role r ON r.id_role = a.id_role
+       ORDER BY u.id_user, p.name_project`
+    );
+    res.json(rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error al consultar la base de datos' });
   }
 });
 

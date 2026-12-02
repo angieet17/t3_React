@@ -13,6 +13,7 @@ import Login from './feature/auth/components/Login';
 import Catalog from './feature/books/components/Catalog';
 import UserMain from './feature/user/components/UserMain';
 import AdminMain from './feature/admin/components/AdminMain';
+import Contact from './feature/landing/components/Contact';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/user" element={<UserMain />} />
           <Route path="/admin" element={<AdminMain />} />
+          <Route path="/contacto" element={<Contact />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
