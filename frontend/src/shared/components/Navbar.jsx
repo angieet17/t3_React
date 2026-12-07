@@ -96,7 +96,6 @@ function ResponsiveAppBar() {
               size="large"
               color="inherit"
               aria-label="Abrir menú de navegación"
-              aria-expanded={Boolean(anchorElNav)}
               onClick={handleOpenNavMenu}
             >
               <MenuIcon />
@@ -171,7 +170,10 @@ function ResponsiveAppBar() {
                     onClick={handleOpenUserMenu}
                     sx={{ p: 0 }}
                   >
-                    <Avatar alt={user.name_user} sx={{ bgcolor: 'secondary.main' }}>
+                    <Avatar
+                      alt={user.name_user}
+                      sx={{ bgcolor: 'secondary.main', color: 'text.primary' }}
+                    >
                       {user.name_user[0]}
                     </Avatar>
                   </IconButton>

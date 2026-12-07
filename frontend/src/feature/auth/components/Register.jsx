@@ -57,7 +57,7 @@ const Register = () => {
         bgcolor: 'background.paper',
       }}
     >
-      <Typography variant="h4" align="center">
+      <Typography variant="h4" component="h1" align="center">
         Crear cuenta
       </Typography>
 

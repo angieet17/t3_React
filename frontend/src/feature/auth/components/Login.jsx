@@ -49,7 +49,7 @@ const Login = () => {
         bgcolor: 'background.paper',
       }}
     >
-      <Typography variant="h4" align="center">
+      <Typography variant="h4" component="h1" align="center">
         Iniciar Sesión
       </Typography>
 
