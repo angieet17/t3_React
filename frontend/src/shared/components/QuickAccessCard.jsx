@@ -13,7 +13,7 @@ const QuickAccessCard = ({ icon, title, description, to }) => {
         {icon}
       </Avatar>
       <Box>
-        <Typography variant="h6">{title}</Typography>
+        <Typography variant="h6" component="h3">{title}</Typography>
         <Typography variant="body2" color="text.secondary">
           {to ? description : 'Próximamente'}
         </Typography>

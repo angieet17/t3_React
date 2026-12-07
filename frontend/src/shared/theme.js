@@ -11,9 +11,12 @@ const theme = createTheme({
     background: {
       default: '#faf6f0', // fondo crema, como papel
     },
+    text: {
+      secondary: '#555555',
+    },
   },
   typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: 'Roboto, system-ui, Arial, sans-serif',
     h2: {
       fontWeight: 700,
     },

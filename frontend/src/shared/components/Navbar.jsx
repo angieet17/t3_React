@@ -13,7 +13,7 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.webp';
 import { clearSession, getSession } from '../services/session';
 
 const pages = [
@@ -84,7 +84,9 @@ function ResponsiveAppBar() {
               component="img"
               src={logo}
               alt="Logo de la Biblioteca"
-              sx={{ height: 40 }}
+              width={120}
+              height={40}
+              sx={{ width: 120, height: 40 }}
             />
           </Box>
 
@@ -93,6 +95,8 @@ function ResponsiveAppBar() {
             <IconButton
               size="large"
               color="inherit"
+              aria-label="Abrir menú de navegación"
+              aria-expanded={Boolean(anchorElNav)}
               onClick={handleOpenNavMenu}
             >
               <MenuIcon />
@@ -135,7 +139,9 @@ function ResponsiveAppBar() {
               component="img"
               src={logo}
               alt="Logo de la Biblioteca"
-              sx={{ height: 36 }}
+              width={108}
+              height={36}
+              sx={{ width: 108, height: 36 }}
             />
           </Box>
 
@@ -159,7 +165,12 @@ function ResponsiveAppBar() {
             {user ? (
               <>
                 <Tooltip title={user.name_user}>
-                  <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+                  <IconButton
+                    aria-label={`Menú de usuario: ${user.name_user}`}
+                    aria-expanded={Boolean(anchorElUser)}
+                    onClick={handleOpenUserMenu}
+                    sx={{ p: 0 }}
+                  >
                     <Avatar alt={user.name_user} sx={{ bgcolor: 'secondary.main' }}>
                       {user.name_user[0]}
                     </Avatar>

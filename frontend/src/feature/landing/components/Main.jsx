@@ -21,7 +21,7 @@ const Main = () => {
             Bienvenido a Léeme Esta
           </Typography>
 
-          <Typography variant="h6" sx={{ mb: 4, opacity: 0.9 }}>
+          <Typography component="p" variant="h6" sx={{ mb: 4, opacity: 0.9 }}>
             Explora nuestro catálogo, reserva tus libros favoritos y
             administra tus préstamos desde un solo lugar.
           </Typography>

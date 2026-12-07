@@ -49,7 +49,7 @@ const FeaturedBooks = () => {
       <Grid container spacing={3}>
         {books.map((book) => (
           <Grid key={book.key} size={{ xs: 12, sm: 6, md: 3 }}>
-            <BookCard book={book} />
+            <BookCard book={book} headingComponent="h3" />
           </Grid>
         ))}
       </Grid>

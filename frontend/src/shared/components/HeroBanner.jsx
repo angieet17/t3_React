@@ -15,7 +15,11 @@ const HeroBanner = ({ title, subtitle, children }) => {
         <Typography variant="h3" component="h1" gutterBottom>
           {title}
         </Typography>
-        <Typography variant="h6" sx={{ mb: children ? 4 : 0, opacity: 0.9 }}>
+        <Typography
+          component="p"
+          variant="h6"
+          sx={{ mb: children ? 4 : 0, opacity: 0.9 }}
+        >
           {subtitle}
         </Typography>
         {children}

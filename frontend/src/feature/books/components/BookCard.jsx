@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import { getCoverUrl } from '../../../shared/services/booksService';
 
-const BookCard = ({ book }) => {
+const BookCard = ({ book, priority = false, headingComponent = 'h2' }) => {
   const cover = getCoverUrl(book.cover_i);
 
   return (
@@ -15,9 +15,12 @@ const BookCard = ({ book }) => {
         <CardMedia
           component="img"
           height="260"
+          width="200"
           image={cover}
-          alt={book.title}
-          sx={{ objectFit: 'cover' }}
+          alt={`Portada de ${book.title}`}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          sx={{ width: '100%', height: 260, objectFit: 'cover' }}
         />
       ) : (
         <Box
@@ -34,7 +37,12 @@ const BookCard = ({ book }) => {
       )}
 
       <CardContent>
-        <Typography variant="subtitle1" fontWeight={700} gutterBottom>
+        <Typography
+          variant="subtitle1"
+          component={headingComponent}
+          fontWeight={700}
+          gutterBottom
+        >
           {book.title}
         </Typography>
         <Typography variant="body2" color="text.secondary">
