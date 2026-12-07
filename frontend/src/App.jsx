@@ -15,6 +15,7 @@ import UserMain from './feature/user/components/UserMain';
 import AdminMain from './feature/admin/components/AdminMain';
 import Contact from './feature/landing/components/Contact';
 import UsersAdmin from './feature/admin/components/UsersAdmin';
+import Register from './feature/auth/components/Register';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Route path="/admin" element={<AdminMain />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/admin/usuarios" element={<UsersAdmin />} />
+          <Route path="/registro" element={<Register />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

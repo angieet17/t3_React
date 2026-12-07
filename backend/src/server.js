@@ -20,12 +20,29 @@ const allowedOrigins = [
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
+function buildSession(user, role) {
+  const token = jwt.sign(
+    { id_user: user.id_user, role },
+    process.env.JWT_SECRET,
+    { expiresIn: '8h' }
+  );
+
+  return {
+    id_user: user.id_user,
+    name_user: user.name_user,
+    email: user.email,
+    role,
+    token,
+  };
+}
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
 app.post('/api/login', async (req, res) => {
-  const { email, password } = req.body;
+  const { password } = req.body;
+  const email = req.body.email?.trim().toLowerCase();
 
   if (!email || !password) {
     return res.status(400).json({ error: 'Correo y contraseña son obligatorios' });
@@ -53,22 +70,46 @@ app.post('/api/login', async (req, res) => {
 
     const isAdmin = roles.some((r) => r.name_role === 'Admin');
 
-    const role = isAdmin ? 'admin' : 'user';
+    res.json(buildSession(user, isAdmin ? 'admin' : 'user'));
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error en el servidor' });
+  }
+});
 
-    const token = jwt.sign(
-      { id_user: user.id_user, role },
-      process.env.JWT_SECRET,
-      { expiresIn: '8h' }
+app.post('/api/register', async (req, res) => {
+  const name = req.body.name?.trim();
+  const email = req.body.email?.trim().toLowerCase();
+  const { password } = req.body;
+
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: 'Nombre, correo y contraseña son obligatorios' });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'El correo no es válido' });
+  }
+
+  if (password.length < 8) {
+    return res.status(400).json({ error: 'La contraseña debe tener al menos 8 caracteres' });
+  }
+
+  try {
+    const hash = await bcrypt.hash(password, 10);
+
+    const { rows } = await pool.query(
+      `INSERT INTO "user" (name_user, email, password)
+       VALUES ($1, $2, $3)
+       RETURNING id_user, name_user, email`,
+      [name, email, hash]
     );
 
-    res.json({
-      id_user: user.id_user,
-      name_user: user.name_user,
-      email: user.email,
-      role,
-      token,
-    });
+    // Quien se registra no tiene asignaciones, así que entra con rol 'user'
+    res.status(201).json(buildSession(rows[0], 'user'));
   } catch (error) {
+    if (error.code === '23505') {
+      return res.status(409).json({ error: 'Ese correo ya está registrado' });
+    }
     console.error(error);
     res.status(500).json({ error: 'Error en el servidor' });
   }

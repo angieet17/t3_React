@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { loginRequest } from '../../../shared/services/authService';
@@ -81,6 +82,13 @@ const Login = () => {
       >
         {loading ? 'Verificando...' : 'Iniciar Sesión'}
       </Button>
+
+      <Typography variant="body2" align="center">
+        ¿No tienes cuenta?{' '}
+        <Link component={RouterLink} to="/registro">
+          Regístrate
+        </Link>
+      </Typography>
     </Box>
   );
 };

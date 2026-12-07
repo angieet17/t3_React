@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos de compilación adicionales
+build/
+coverage/

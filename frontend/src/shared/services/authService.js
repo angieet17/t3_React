@@ -15,3 +15,18 @@ export async function loginRequest(email, password) {
 
   return data;
 }
+export async function registerRequest(name, email, password) {
+  const response = await fetch(`${API_URL}/api/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, password }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || 'No se pudo crear la cuenta');
+  }
+
+  return data;
+}
