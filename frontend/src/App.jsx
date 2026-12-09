@@ -5,9 +5,12 @@ import CssBaseline from '@mui/material/CssBaseline';
 
 import theme from './shared/theme';
 import Navbar from './shared/components/Navbar';
+import Footer from './shared/components/Footer';
 import Catalog from './feature/books/components/Catalog';
+import ProtectedRoute from './shared/components/ProtectedRoute';
 
 const Main = lazy(() => import('./feature/landing/components/Main'));
+const Authors = lazy(() => import('./feature/books/components/Authors'));
 const Login = lazy(() => import('./feature/auth/components/Login'));
 const UserMain = lazy(() => import('./feature/user/components/UserMain'));
 const AdminMain = lazy(() => import('./feature/admin/components/AdminMain'));
@@ -26,15 +29,21 @@ function App() {
             <Routes>
               <Route path="/" element={<Main />} />
               <Route path="/catalogo" element={<Catalog />} />
+              <Route path="/autores" element={<Authors />} />
               <Route path="/login" element={<Login />} />
-              <Route path="/user" element={<UserMain />} />
-              <Route path="/admin" element={<AdminMain />} />
               <Route path="/contacto" element={<Contact />} />
-              <Route path="/admin/usuarios" element={<UsersAdmin />} />
               <Route path="/registro" element={<Register />} />
+              <Route element={<ProtectedRoute allowedRole="user" />}>
+                <Route path="/user" element={<UserMain />} />
+              </Route>
+              <Route element={<ProtectedRoute allowedRole="admin" />}>
+                <Route path="/admin" element={<AdminMain />} />
+                <Route path="/admin/usuarios" element={<UsersAdmin />} />
+              </Route>
             </Routes>
           </Suspense>
         </main>
+        <Footer />
       </BrowserRouter>
     </ThemeProvider>
   );
