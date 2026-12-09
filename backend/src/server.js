@@ -43,9 +43,14 @@ app.get('/api/health', (req, res) => {
 app.post('/api/login', async (req, res) => {
   const { password } = req.body;
   const email = req.body.email?.trim().toLowerCase();
+  const requestedRole = req.body.role?.trim().toLowerCase();
 
   if (!email || !password) {
     return res.status(400).json({ error: 'Correo y contraseña son obligatorios' });
+  }
+
+  if (requestedRole && requestedRole !== 'user' && requestedRole !== 'admin') {
+    return res.status(400).json({ error: 'El rol seleccionado no es válido' });
   }
 
   try {
@@ -69,8 +74,17 @@ app.post('/api/login', async (req, res) => {
     );
 
     const isAdmin = roles.some((r) => r.name_role === 'Admin');
+    const actualRole = isAdmin ? 'admin' : 'user';
 
-    res.json(buildSession(user, isAdmin ? 'admin' : 'user'));
+    if (requestedRole && requestedRole !== actualRole) {
+      const message =
+        requestedRole === 'admin'
+          ? 'Verificación de rol fallida: tu cuenta corresponde a Usuario y no tiene permisos de Administrador.'
+          : 'Verificación de rol fallida: tu cuenta es de Administrador. Selecciona el rol Administrador para ingresar.';
+      return res.status(403).json({ error: message });
+    }
+
+    res.json(buildSession(user, actualRole));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Error en el servidor' });
